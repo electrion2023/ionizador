@@ -1,590 +1,453 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <title>ELECTRION</title>
-  <link rel="icon" href="icon-192.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#007BFF">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ELECTRION">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  
-  <style>
-    /* ESTILOS BASE */
-    html, body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 0;
-      margin: 0;
-      height: 100%;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #333;
-      -webkit-tap-highlight-color: transparent;
-    }
-    
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-    }
-    
-    /* CABECERA RESPONSIVE */
-    .header {
-      background-color: rgba(51, 51, 51, 0.95);
-      color: white;
-      padding: 12px 0;
-      width: 100%;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 999;
-      box-shadow: 0 2px 15px rgba(0,0,0,0.3);
-      backdrop-filter: blur(10px);
-    }
-    
-    .header-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      flex-wrap: wrap;
-      padding: 0 10px;
-    }
-    
-    .header-buttons a {
-      text-decoration: none;
-      color: white;
-      font-size: 16px;
-      padding: 8px 16px;
-      border-radius: 25px;
-      background: linear-gradient(45deg, #555, #666);
-      transition: all 0.3s ease;
-      white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    
-    .header-buttons a:hover {
-      background: linear-gradient(45deg, #4c53af, #5a62c5);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(76, 83, 175, 0.4);
-    }
-    
-    /* CONTENIDO PRINCIPAL */
-    .main-content {
-      margin-top: 100px;
-      padding: 30px 20px;
-      width: 100%;
-      max-width: 400px;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    .content-card {
-      background: rgba(255, 255, 255, 0.95);
-      padding: 30px 25px;
-      border-radius: 20px;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.2);
-      width: 100%;
-      max-width: 350px;
-    }
-    
-    /* CAMPO DE RUTA */
-    .path-container {
-      margin-bottom: 25px;
-    }
-    
-    .path-container label {
-      display: block;
-      font-size: 18px;
-      font-weight: bold;
-      margin-bottom: 10px;
-      color: #333;
-    }
-    
-    #commandsPath {
-      font-size: 16px;
-      padding: 12px 15px;
-      width: 100%;
-      border: 2px solid #e1e1e1;
-      border-radius: 12px;
-      box-sizing: border-box;
-      transition: all 0.3s ease;
-      background: rgba(255,255,255,0.9);
-    }
-    
-    #commandsPath:focus {
-      outline: none;
-      border-color: #4c53af;
-      box-shadow: 0 0 0 3px rgba(76, 83, 175, 0.1);
-      transform: translateY(-2px);
-    }
-    
-    /* BOTONES PRINCIPALES */
-    .buttons-container {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    
-    .control-button {
-      font-size: 18px;
-      padding: 16px 24px;
-      background: linear-gradient(45deg, #444, #555);
-      color: white;
-      border: none;
-      border-radius: 15px;
-      cursor: pointer;
-      width: 100%;
-      transition: all 0.3s ease;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-      font-weight: 600;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .control-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    }
-    
-    .control-button:active {
-      transform: translateY(-1px);
-    }
-    
-    /* ESTADOS DE BOTONES */
-    .btn-on { 
-      background: linear-gradient(45deg, #28a745, #20c997) !important; 
-    }
-    
-    .btn-off { 
-      background: linear-gradient(45deg, #001f3f, #0056b3) !important; 
-    }
-    
-    /* BOTÓN DE INSTALACIÓN */
-    #installBtn {
-      background: linear-gradient(45deg, #28a745, #34ce57);
-      color: white;
-      font-weight: bold;
-      margin-top: 10px;
-      display: none; /* Oculto por defecto */
-    }
-    
-    #installBtn:hover {
-      background: linear-gradient(45deg, #218838, #28a745);
-    }
-    
-    /* PUBLICIDAD COMO IMAGEN */
-    .publicidad-container {
-      margin: 20px 0;
-      padding: 15px;
-      background: rgba(255, 255, 255, 0.8);
-      border-radius: 12px;
-      border: 2px dashed #4c53af;
-    }
-    
-    .publicidad-img {
-      width: 100%;
-      max-width: 300px;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-      transition: transform 0.3s ease;
-    }
-    
-    .publicidad-img:hover {
-      transform: scale(1.02);
-    }
-    
-    /* CONTADOR Y EXTRAS */
-    .extra-content {
-      margin-top: 25px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(0,0,0,0.1);
-    }
-    
-    #contador {
-      font-weight: bold;
-      color: #333;
-      font-size: 16px;
-      margin: 15px 0;
-    }
-    
-    /* RESPONSIVE DESIGN */
-    @media (max-width: 480px) {
-      .main-content {
-        margin-top: 90px;
-        padding: 20px 15px;
-      }
-      
-      .content-card {
-        padding: 25px 20px;
-        max-width: 100%;
-      }
-      
-      .header-buttons {
-        gap: 8px;
-      }
-      
-      .header-buttons a {
-        font-size: 14px;
-        padding: 6px 12px;
-      }
-      
-      .control-button {
-        font-size: 16px;
-        padding: 14px 20px;
-      }
-      
-      #commandsPath {
-        font-size: 14px;
-        padding: 10px 12px;
-      }
-      
-      .publicidad-img {
-        max-width: 250px;
-      }
-    }
-    
-    @media (max-width: 360px) {
-      .main-content {
-        margin-top: 85px;
-        padding: 15px 10px;
-      }
-      
-      .content-card {
-        padding: 20px 15px;
-      }
-      
-      .control-button {
-        font-size: 15px;
-        padding: 12px 16px;
-      }
-      
-      .header-buttons a {
-        font-size: 12px;
-        padding: 5px 10px;
-      }
-      
-      .publicidad-img {
-        max-width: 220px;
-      }
-    }
-    
-    @media (min-width: 768px) {
-      .main-content {
-        max-width: 450px;
-      }
-      
-      .content-card {
-        max-width: 400px;
-        padding: 35px 30px;
-      }
-      
-      .control-button {
-        font-size: 20px;
-      }
-      
-      #commandsPath {
-        font-size: 17px;
-      }
-    }
-    
-    /* ANIMACIONES */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .content-card {
-      animation: fadeIn 0.6s ease-out;
-    }
-    
-    .control-button {
-      animation: fadeIn 0.8s ease-out;
-    }
-    
-    /* ESTILOS PARA MODO APP */
-    @media all and (display-mode: standalone) {
-      .header {
-        padding: 15px 0;
-      }
-      
-      .main-content {
-        margin-top: 110px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<title>ELECTRION</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(180deg, #0a0a0a 0%, #121a1f 100%);
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 1px;
+}
+.nav-icons {
+  display: flex;
+  gap: 8px;
+}
+.nav-icons a {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: transform 0.1s;
+}
+.nav-icons a:active { transform: scale(0.9); }
+.nav-icons a.active { background: rgba(0,0,0,0.5); }
+
+/* CONTENIDO */
+.content {
+  flex: 1;
+  padding: 12px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+/* RUTA */
+.path-bar {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.path-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #00bcd4;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  outline: none;
+}
+.path-bar .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.3s;
+}
+.path-bar .dot.on { background: #4caf50; box-shadow: 0 0 8px #4caf50; }
+
+/* CARDS */
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* TOGGLE SWITCH */
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.toggle-label {
+  font-size: 15px;
+  font-weight: 500;
+}
+.toggle-sub {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+.switch {
+  position: relative;
+  width: 52px; height: 28px;
+  background: #333;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.switch.on { background: #00bcd4; }
+.switch::after {
+  content: '';
+  position: absolute;
+  width: 22px; height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: transform 0.25s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.switch.on::after { transform: translateX(24px); }
+
+/* RGB */
+.color-preview {
+  height: 50px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #333;
+  transition: background-color 0.2s;
+}
+.color-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.color-row input[type="color"] {
+  flex: 1;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.color-hex {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #00bcd4;
+  background: #0a0a0a;
+  padding: 6px 10px;
+  border-radius: 6px;
+  min-width: 80px;
+  text-align: center;
+}
+.color-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.preset {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.preset:active { transform: scale(0.9); }
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat {
+  background: #0a0a0a;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #00bcd4;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  color: #888;
+  text-transform: uppercase;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* STATUS MESSAGE */
+#statusMessage {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 200;
+  border: 1px solid #00bcd4;
+}
+#statusMessage.show { opacity: 1; }
+</style>
 </head>
 <body>
-  <div class="header">
-    <div class="header-buttons">
-      <a href="./index.html">Inicio</a>
-      <a href="./timer.html">Timers</a>
-      <a href="./tips.html">Tips</a>
-      <a href="./settings.html">Settings</a>
-    </div>
-  </div>
-  
-  <div class="main-content">
-    <div class="content-card">
-      <div class="path-container">
-        <label for="commandsPath">Ruta del Dispositivo:</label>
-        <input type="text" id="commandsPath" placeholder="Ingresa la ruta...">
-      </div>
-      
-      <div class="buttons-container">
-        <button id="btnBomba" class="control-button">Bomba</button>
-        <button id="btnLuz" class="control-button">Luz</button>
-        <button id="btnAux" class="control-button">Auxiliar</button>
-      </div>
-      
-      <!-- PUBLICIDAD COMO IMAGEN -->
-      <div class="publicidad-container">
-    <img src="https://i.ibb.co/jP0vbG4v/publi.jpg" 
-         alt="Publicidad ELECTRION" 
-         class="publicidad-img"
-         onerror="this.style.display='none'; console.log('Imagen no cargada')"
-         onclick="sendValue('61')">
-    <p style="margin: 10px 0 0 0; font-size: 12px; color: #666;">
 
-    </p>
+<div class="header">
+  <div class="logo">⚡ ELECTRION</div>
+  <div class="nav-icons">
+    <a href="index.html" class="active" title="Inicio">🏠</a>
+    <a href="timer.html" title="Timers">⏰</a>
+    <a href="settings.html" title="Config">⚙️</a>
+  </div>
 </div>
-      
-      <div id="messages"></div>
-      
-      <div class="extra-content">
-        <button id="installBtn" class="control-button">📱 Instalar App</button>
-        <p id="contador">Contador de visitas: <span>15</span></p>
+
+<div class="content">
+
+  <!-- RUTA -->
+  <div class="path-bar">
+    <span class="dot" id="statusDot"></span>
+    <input type="text" id="commandsPath" placeholder="/121225">
+  </div>
+
+  <!-- BOMBA -->
+  <div class="card">
+    <div class="card-title">💧 Bomba de agua</div>
+    <div class="toggle-row">
+      <div>
+        <div class="toggle-label" id="bombaLabel">Apagada</div>
+        <div class="toggle-sub" id="bombaSub">Tocá para cambiar</div>
+      </div>
+      <div class="switch" id="switchBomba" onclick="toggleBomba()"></div>
+    </div>
+  </div>
+
+  <!-- RGB -->
+  <div class="card">
+    <div class="card-title">💡 Luz RGB</div>
+    <div class="toggle-row" style="margin-bottom: 10px;">
+      <div>
+        <div class="toggle-label" id="rgbLabel">Apagada</div>
+        <div class="toggle-sub" id="rgbSub">Tocá para cambiar</div>
+      </div>
+      <div class="switch" id="switchRGB" onclick="toggleRGB()"></div>
+    </div>
+    <div class="color-preview" id="colorPreview"></div>
+    <div class="color-row">
+      <input type="color" id="colorPicker" value="#0000ff">
+      <div class="color-hex" id="colorHex">#0000FF</div>
+    </div>
+    <div class="color-presets">
+      <div class="preset" style="background:#ff0000" onclick="setPreset('#ff0000')"></div>
+      <div class="preset" style="background:#00ff00" onclick="setPreset('#00ff00')"></div>
+      <div class="preset" style="background:#0000ff" onclick="setPreset('#0000ff')"></div>
+      <div class="preset" style="background:#ffff00" onclick="setPreset('#ffff00')"></div>
+      <div class="preset" style="background:#ff00ff" onclick="setPreset('#ff00ff')"></div>
+      <div class="preset" style="background:#00ffff" onclick="setPreset('#00ffff')"></div>
+      <div class="preset" style="background:#ffffff" onclick="setPreset('#ffffff')"></div>
+      <div class="preset" style="background:#ff8800" onclick="setPreset('#ff8800')"></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="card">
+    <div class="card-title">📊 Ionización</div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-value" id="hsIon">0</div>
+        <div class="stat-label">Horas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="mIon">0</div>
+        <div class="stat-label">Minutos</div>
       </div>
     </div>
   </div>
-  
-  <script src="https://www.gstatic.com/firebasejs/8.6.1/firebase.js"></script>
-  
-  <script>
-    // ===== INICIALIZACIÓN DE FIREBASE =====
-    const firebaseConfig = {
-      apiKey: "AIzaSyBdSiQ3xyesATisbgMRbls-UYHzlJWULsA",
-      authDomain: "electrion-e54b2.firebaseapp.com",
-      databaseURL: "https://electrion-e54b2.firebaseio.com",
-      projectId: "electrion-e54b2",
-      storageBucket: "electrion-e54b2.firebasestorage.app",
-      messagingSenderId: "112035346936",
-      appId: "1:112035346936:web:46840e40eb5436f3e8be0d",
-      measurementId: "G-KQGCZ616JK"
-    };
-    
-    firebase.initializeApp(firebaseConfig);
-    const database = firebase.database();
-    
-    // ===== FUNCIÓN GENÉRICA PARA ENVIAR VALORES =====
-    function sendValue(value) {
-      const commandsPath = document.getElementById("commandsPath").value;
-      if (!commandsPath) {
-        alert("Por favor, ingresa una ruta válida.");
-        return;
-      }
-      localStorage.setItem("ruta", commandsPath); 
-      const on1Path = commandsPath + "/hora1";
-      database.ref(on1Path).set(value);
+
+</div>
+
+<div id="statusMessage"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.6.1/firebase.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBdSiQ3xyesATisbgMRbls-UYHzlJWULsA",
+  authDomain: "electrion-e54b2.firebaseapp.com",
+  databaseURL: "https://electrion-e54b2.firebaseio.com",
+  projectId: "electrion-e54b2",
+  storageBucket: "electrion-e54b2.appspot.com",
+  messagingSenderId: "112035346936",
+  appId: "1:112035346936:web:46840e40eb5436f3e8be0d",
+  measurementId: "G-KQGCZ616JK"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+const pathInput = document.getElementById("commandsPath");
+const statusDot = document.getElementById("statusDot");
+const statusMessage = document.getElementById("statusMessage");
+const switchBomba = document.getElementById("switchBomba");
+const bombaLabel = document.getElementById("bombaLabel");
+const switchRGB = document.getElementById("switchRGB");
+const rgbLabel = document.getElementById("rgbLabel");
+const colorPicker = document.getElementById("colorPicker");
+const colorHex = document.getElementById("colorHex");
+const colorPreview = document.getElementById("colorPreview");
+
+let currentPath = "";
+let bombaState = false;
+let rgbState = false;
+
+function showStatus(msg) {
+  statusMessage.textContent = msg;
+  statusMessage.classList.add('show');
+  clearTimeout(statusMessage._t);
+  statusMessage._t = setTimeout(() => statusMessage.classList.remove('show'), 2500);
+}
+
+function subscribeToPath(path) {
+  currentPath = path;
+  statusDot.classList.add('on');
+
+  database.ref(path + "/estado3").on('value', s => {
+    bombaState = (s.val() === "bt");
+    switchBomba.classList.toggle('on', bombaState);
+    bombaLabel.textContent = bombaState ? "Encendida" : "Apagada";
+  });
+
+  database.ref(path + "/estadoRGB").on('value', s => {
+    rgbState = (s.val() === "rt");
+    switchRGB.classList.toggle('on', rgbState);
+    rgbLabel.textContent = rgbState ? "Encendida" : "Apagada";
+  });
+
+  database.ref(path + "/colorRGB").on('value', s => {
+    const v = s.val();
+    if (v && v.length === 6) {
+      const hex = "#" + v;
+      colorPicker.value = hex;
+      colorHex.textContent = hex.toUpperCase();
+      colorPreview.style.backgroundColor = hex;
     }
-    
-    // ===== LÓGICA REFACTORIZADA PARA BOTONES CON ESTADO =====
-    function setupStatefulButton(config) {
-      const button = document.getElementById(config.buttonId);
-      let currentState = null;
-  
-      button.addEventListener('click', () => {
-        const valueToSend = currentState === config.onStateValue ? config.offCommand : config.onCommand;
-        sendValue(valueToSend);
-      });
-  
-      const updateButtonUI = (state) => {
-        currentState = state;
-        if (state === config.onStateValue) {
-          button.textContent = config.onText;
-          button.classList.add('btn-on');
-          button.classList.remove('btn-off');
-        } else {
-          button.textContent = config.offText;
-          button.classList.add('btn-off');
-          button.classList.remove('btn-on');
-        }
-      };
-  
-      const listenForStateChanges = () => {
-        const commandsPath = localStorage.getItem("ruta") || "";
-        if (!commandsPath) return;
-  
-        const stateRef = database.ref(commandsPath + config.statePath);
-        stateRef.on('value', snapshot => {
-          const state = snapshot.val();
-          if (state !== null) {
-            updateButtonUI(state);
-          }
-        });
-      };
-  
-      return { listen: listenForStateChanges };
-    }
-    
-    // ===== DETECCIÓN DE MODO APP =====
-    function isRunningAsApp() {
-      return window.matchMedia('(display-mode: standalone)').matches || 
-             window.navigator.standalone === true;
-    }
-    
-    // ===== EVENTO PRINCIPAL CUANDO EL DOM ESTÁ LISTO =====
-    document.addEventListener("DOMContentLoaded", function() {
-      const pathInput = document.getElementById("commandsPath");
-      
-      // Ocultar botón de instalación si ya está en modo app
-      if (isRunningAsApp()) {
-        document.getElementById('installBtn').style.display = 'none';
-      }
-      
-      // Carga la ruta guardada al iniciar
-      const savedPath = localStorage.getItem("ruta");
-      if (savedPath) {
-        pathInput.value = savedPath;
-      }
-  
-      // Configuración de controladores de botones
-      const bombaController = setupStatefulButton({
-        buttonId: 'btnBomba', 
-        statePath: '/estado3', 
-        onStateValue: 'bt', 
-        onCommand: '56', 
-        offCommand: '57', 
-        onText: 'Bomba ON', 
-        offText: 'Bomba OFF'
-      });
-      
-      const luzController = setupStatefulButton({
-        buttonId: 'btnLuz', 
-        statePath: '/estado4', 
-        onStateValue: 'lt', 
-        onCommand: '58', 
-        offCommand: '59', 
-        onText: 'Luz ON', 
-        offText: 'Luz OFF'
-      });
-      
-      const auxController = setupStatefulButton({
-        buttonId: 'btnAux', 
-        statePath: '/estado5', 
-        onStateValue: 'at', 
-        onCommand: '60', 
-        offCommand: '61', 
-        onText: 'Auxiliar ON', 
-        offText: 'Auxiliar OFF'
-      });
-  
-      const startListeners = () => {
-        bombaController.listen();
-        luzController.listen();
-        auxController.listen();
-      };
-  
-      // Inicia los listeners si ya hay una ruta guardada
-      if (savedPath) {
-        startListeners();
-      }
-  
-      // Maneja el cambio de ruta
-      pathInput.addEventListener('change', () => {
-        const newPath = pathInput.value;
-        localStorage.setItem("ruta", newPath);
-        alert("Ruta actualizada. La página se recargará para aplicar los cambios.");
-        window.location.reload();
-      });
-  
-      // Lógica de contador de visitas
-      const visits = (localStorage.getItem('contador-visitas') || 0);
-      const newVisits = parseInt(visits) + 1;
-      localStorage.setItem('contador-visitas', newVisits);
-      document.querySelector('#contador span').textContent = newVisits;
-  
-      setupPWA();
-    });
-    
-    // ===== LÓGICA PWA MEJORADA =====
-    function setupPWA() {
-      // Registrar Service Worker
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js')
-          .then(reg => {
-            console.log('Service Worker registrado correctamente');
-          })
-          .catch(err => {
-            console.error('Error registrando el Service Worker:', err);
-          });
-      }
-      
-      let deferredPrompt;
-      const installBtn = document.getElementById('installBtn');
-      
-      // Solo mostrar el botón si no está ya instalado como app
-      if (!isRunningAsApp()) {
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          deferredPrompt = e;
-          
-          // Mostrar el botón de instalación
-          installBtn.style.display = 'block';
-          
-          installBtn.addEventListener('click', () => {
-            // Ocultar el botón inmediatamente
-            installBtn.style.display = 'none';
-            
-            // Mostrar el prompt de instalación
-            deferredPrompt.prompt();
-            
-            deferredPrompt.userChoice.then((choiceResult) => {
-              if (choiceResult.outcome === 'accepted') {
-                console.log('Usuario aceptó la instalación PWA');
-                // Aquí puedes agregar analytics o tracking
-              } else {
-                console.log('Usuario rechazó la instalación PWA');
-                // Volver a mostrar el botón después de un tiempo
-                setTimeout(() => {
-                  installBtn.style.display = 'block';
-                }, 3000);
-              }
-              deferredPrompt = null;
-            });
-          });
-        });
-      }
-  
-      // Cuando la app se instala
-      window.addEventListener('appinstalled', () => {
-        console.log('App ELECTRION instalada correctamente');
-        installBtn.style.display = 'none';
-        deferredPrompt = null;
-        
-        // Opcional: Redirigir o mostrar mensaje de éxito
-        setTimeout(() => {
-          alert('¡App instalada correctamente! Ahora puedes acceder desde tu pantalla de inicio.');
-        }, 1000);
-      });
-      
-      // Detectar si está en modo standalone (ya instalada)
-      window.addEventListener('load', () => {
-        if (isRunningAsApp()) {
-          console.log('Ejecutándose en modo App PWA');
-          installBtn.style.display = 'none';
-        }
-      });
-    }
-  </script>
+  });
+
+  database.ref(path + "/hsionizadas").on('value', s => {
+    document.getElementById("hsIon").textContent = s.val() || 0;
+  });
+  database.ref(path + "/mioniza").on('value', s => {
+    document.getElementById("mIon").textContent = s.val() || 0;
+  });
+}
+
+function toggleBomba() {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  database.ref(currentPath + "/hora1").set(bombaState ? "57" : "56")
+    .then(() => showStatus(bombaState ? "Apagando bomba..." : "Encendiendo bomba..."));
+}
+
+function toggleRGB() {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  database.ref(currentPath + "/hora1").set(rgbState ? "59" : "58")
+    .then(() => showStatus(rgbState ? "Apagando RGB..." : "Encendiendo RGB..."));
+}
+
+function sendColor() {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  const hex = colorPicker.value.substring(1).toUpperCase();
+  colorHex.textContent = "#" + hex;
+  colorPreview.style.backgroundColor = colorPicker.value;
+  database.ref(currentPath + "/colorRGB_cmd").set(hex)
+    .then(() => showStatus("Color #" + hex + " enviado"));
+}
+
+function setPreset(hex) {
+  colorPicker.value = hex;
+  sendColor();
+}
+
+colorPicker.addEventListener('input', () => {
+  colorPreview.style.backgroundColor = colorPicker.value;
+  colorHex.textContent = colorPicker.value.toUpperCase();
+});
+colorPicker.addEventListener('change', sendColor);
+
+pathInput.addEventListener('change', () => {
+  const p = pathInput.value.trim();
+  if (!p) return;
+  localStorage.setItem("ruta", p);
+  if (currentPath) {
+    database.ref(currentPath + "/estado3").off();
+    database.ref(currentPath + "/estadoRGB").off();
+    database.ref(currentPath + "/colorRGB").off();
+    database.ref(currentPath + "/hsionizadas").off();
+    database.ref(currentPath + "/mioniza").off();
+  }
+  subscribeToPath(p);
+  showStatus("Conectado a " + p);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("ruta");
+  if (saved) {
+    pathInput.value = saved;
+    subscribeToPath(saved);
+  }
+});
+</script>
 </body>
 </html>
