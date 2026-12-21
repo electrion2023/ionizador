@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ELECTRION - Timers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0a0a0a">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(180deg, #0a0a0a 0%, #121a1f 100%);
+}
+.header {
+  background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { font-size: 18px; font-weight: 700; color: #000; letter-spacing: 1px; }
+.nav-icons { display: flex; gap: 8px; }
+.nav-icons a {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+}
+.nav-icons a.active { background: rgba(0,0,0,0.5); }
+
+.content {
+  flex: 1;
+  padding: 12px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin: 0 0 10px 0;
+}
+
+/* RUTA */
+.path-bar {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.path-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #00bcd4;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  outline: none;
+}
+
+/* TIMERS GRID */
+.timer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.timer-item {
+  background: #0a0a0a;
+  border-radius: 10px;
+  padding: 10px;
+}
+.timer-item label {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+.timer-item input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  color: #e0e0e0;
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: center;
+  font-family: inherit;
+}
+.timer-item input:focus { border-color: #00bcd4; outline: none; }
+
+.minutes-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-send {
+  width: 100%;
+  background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+  color: #000;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: transform 0.1s;
+}
+.btn-send:active { transform: scale(0.97); }
+
+#statusMessage {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 200;
+  border: 1px solid #00bcd4;
+}
+#statusMessage.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">⚡ ELECTRION</div>
+  <div class="nav-icons">
+    <a href="index.html" title="Inicio">🏠</a>
+    <a href="timer.html" class="active" title="Timers">⏰</a>
+    <a href="settings.html" title="Config">⚙️</a>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="path-bar">
+    <input type="text" id="commandsPath" placeholder="/121225">
+  </div>
+
+  <div class="card">
+    <div class="card-title">💧 Horarios de la Bomba</div>
+    <div class="timer-grid">
+      <div class="timer-item"><label>ON 1 (h1)</label><input type="time" id="timeInput1"></div>
+      <div class="timer-item"><label>OFF 1 (h2)</label><input type="time" id="timeInput2"></div>
+      <div class="timer-item"><label>ON 2 (h3)</label><input type="time" id="timeInput3"></div>
+      <div class="timer-item"><label>OFF 2 (h4)</label><input type="time" id="timeInput4"></div>
+      <div class="timer-item"><label>ON 3 (h5)</label><input type="time" id="timeInput5"></div>
+      <div class="timer-item"><label>OFF 3 (h6)</label><input type="time" id="timeInput6"></div>
+    </div>
+    <div class="minutes-row">
+      <div class="timer-item"><label>Minuto ON (h9)</label><input type="number" id="numberInput1" min="0" max="59" value="0"></div>
+      <div class="timer-item"><label>Minuto OFF (h10)</label><input type="number" id="numberInput2" min="0" max="59" value="0"></div>
+    </div>
+    <button class="btn-send" onclick="sendTimers()">Enviar Horarios</button>
+  </div>
+
+</div>
+
+<div id="statusMessage"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.6.1/firebase.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBdSiQ3xyesATisbgMRbls-UYHzlJWULsA",
+  authDomain: "electrion-e54b2.firebaseapp.com",
+  databaseURL: "https://electrion-e54b2.firebaseio.com",
+  projectId: "electrion-e54b2",
+  storageBucket: "electrion-e54b2.appspot.com",
+  messagingSenderId: "112035346936",
+  appId: "1:112035346936:web:46840e40eb5436f3e8be0d",
+  measurementId: "G-KQGCZ616JK"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+const pathInput = document.getElementById("commandsPath");
+const statusMessage = document.getElementById("statusMessage");
+
+function showStatus(msg) {
+  statusMessage.textContent = msg;
+  statusMessage.classList.add('show');
+  clearTimeout(statusMessage._t);
+  statusMessage._t = setTimeout(() => statusMessage.classList.remove('show'), 2500);
+}
+
+function loadTimers() {
+  const path = localStorage.getItem("ruta");
+  if (!path) return;
+  pathInput.value = path;
+  database.ref(path + "/horarios").once('value').then(snap => {
+    if (!snap.exists()) return;
+    const data = snap.val();
+    const parts = data.split(', ');
+    const vals = parts.map(p => p.split('=')[1]);
+    if (vals.length === 10) {
+      for (let i = 0; i < 6; i++) {
+        const h = parseInt(vals[i]).toString().padStart(2, '0');
+        document.getElementById(`timeInput${i+1}`).value = `${h}:00`;
+      }
+      document.getElementById('numberInput1').value = vals[8];
+      document.getElementById('numberInput2').value = vals[9];
+    }
+  });
+}
+
+function sendTimers() {
+  const path = pathInput.value.trim();
+  if (!path) { showStatus("Ingresá una ruta"); return; }
+  localStorage.setItem("ruta", path);
+
+  let cmds = [];
+  for (let i = 1; i <= 6; i++) {
+    const t = document.getElementById(`timeInput${i}`).value;
+    if (!t) { showStatus(`Completá h${i}`); return; }
+    cmds.push(t.split(':')[0]);
+  }
+  cmds.push("0", "0"); // h7 y h8 ya no se usan
+  cmds.push(document.getElementById('numberInput1').value || '0');
+  cmds.push(document.getElementById('numberInput2').value || '0');
+
+  database.ref(path + "/hora1").set("H" + cmds.join(","))
+    .then(() => showStatus("Horarios enviados ✓"));
+}
+
+pathInput.addEventListener('change', () => {
+  localStorage.setItem("ruta", pathInput.value.trim());
+  loadTimers();
+});
+
+document.addEventListener("DOMContentLoaded", loadTimers);
+</script>
+</body>
+</html>
