@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ELECTRION</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background-image: linear-gradient(180deg, #0a0a0a 0%, #121a1f 100%);
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #00bcd4 0%, #0097a7 100%);
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-size: 18px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 1px;
+}
+.nav-icons {
+  display: flex;
+  gap: 8px;
+}
+.nav-icons a {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.2);
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+  transition: transform 0.1s;
+}
+.nav-icons a:active { transform: scale(0.9); }
+.nav-icons a.active { background: rgba(0,0,0,0.5); }
+
+/* CONTENIDO */
+.content {
+  flex: 1;
+  padding: 12px;
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+/* RUTA */
+.path-bar {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.path-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #00bcd4;
+  font-size: 14px;
+  font-family: 'Courier New', monospace;
+  outline: none;
+}
+.path-bar .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #555;
+  transition: background 0.3s;
+}
+.path-bar .dot.on { background: #4caf50; box-shadow: 0 0 8px #4caf50; }
+
+/* ===== BOTÓN BOMBA GRANDE ===== */
+.bomba-card {
+  background: #1a1a1a;
+  border: 2px solid #2a2a2a;
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.bomba-card:active {
+  transform: scale(0.98);
+}
+.bomba-card.on {
+  background: linear-gradient(135deg, #00695c 0%, #004d40 100%);
+  border-color: #4caf50;
+  box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+}
+.bomba-card.off {
+  background: #1a1a1a;
+}
+.bomba-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.bomba-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50px;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.bomba-card.on .bomba-icon {
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 30px rgba(76, 175, 80, 0.5);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(76, 175, 80, 0.5); }
+  50% { box-shadow: 0 0 40px rgba(76, 175, 80, 0.8); }
+}
+.bomba-info {
+  flex: 1;
+  text-align: left;
+}
+.bomba-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #888;
+  margin-bottom: 4px;
+}
+.bomba-card.on .bomba-label { color: #a5d6a7; }
+.bomba-status {
+  font-size: 28px;
+  font-weight: 700;
+  color: #e0e0e0;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.bomba-card.on .bomba-status { color: #fff; }
+.bomba-sub {
+  font-size: 12px;
+  color: #888;
+}
+.bomba-card.on .bomba-sub { color: #c8e6c9; }
+.bomba-switch {
+  width: 60px;
+  height: 32px;
+  background: #333;
+  border-radius: 16px;
+  position: relative;
+  transition: background 0.3s;
+  flex-shrink: 0;
+}
+.bomba-switch.on { background: #4caf50; }
+.bomba-switch::after {
+  content: '';
+  position: absolute;
+  width: 26px; height: 26px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: transform 0.25s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.bomba-switch.on::after { transform: translateX(28px); }
+
+/* CARDS */
+.card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* TOGGLE SWITCH */
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.toggle-label {
+  font-size: 15px;
+  font-weight: 500;
+}
+.toggle-sub {
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+.switch {
+  position: relative;
+  width: 52px; height: 28px;
+  background: #333;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.switch.on { background: #00bcd4; }
+.switch::after {
+  content: '';
+  position: absolute;
+  width: 22px; height: 22px;
+  background: #fff;
+  border-radius: 50%;
+  top: 3px; left: 3px;
+  transition: transform 0.25s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.switch.on::after { transform: translateX(24px); }
+
+/* RGB */
+.color-preview {
+  height: 50px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #333;
+  transition: background-color 0.2s;
+}
+.color-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.color-row input[type="color"] {
+  flex: 1;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+.color-hex {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  color: #00bcd4;
+  background: #0a0a0a;
+  padding: 6px 10px;
+  border-radius: 6px;
+  min-width: 80px;
+  text-align: center;
+}
+.color-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.preset {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid #333;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.preset:active { transform: scale(0.9); }
+
+/* BRIGHTNESS */
+.brightness-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.brightness-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  outline: none;
+}
+.brightness-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: #00bcd4;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.brightness-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: #00bcd4;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+}
+.brightness-value {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  color: #00bcd4;
+  min-width: 45px;
+  text-align: right;
+  font-weight: 700;
+}
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.stat {
+  background: #0a0a0a;
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #00bcd4;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  color: #888;
+  text-transform: uppercase;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+/* STATUS MESSAGE */
+#statusMessage {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 200;
+  border: 1px solid #00bcd4;
+}
+#statusMessage.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">⚡ ELECTRION</div>
+  <div class="nav-icons">
+    <a href="index.html" class="active" title="Inicio">🏠</a>
+    <a href="timer.html" title="Timers">⏰</a>
+    <a href="settings.html" title="Config">⚙️</a>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- RUTA -->
+  <div class="path-bar">
+    <span class="dot" id="statusDot"></span>
+    <input type="text" id="commandsPath" placeholder="/121225">
+  </div>
+
+  <!-- BOMBA GRANDE -->
+  <div class="bomba-card off" id="bombaCard" onclick="toggleBomba()">
+    <div class="bomba-inner">
+      <div class="bomba-icon">💧</div>
+      <div class="bomba-info">
+        <div class="bomba-label">Bomba de agua</div>
+        <div class="bomba-status" id="bombaLabel">APAGADA</div>
+        <div class="bomba-sub">Tocá para encender/apagar</div>
+      </div>
+      <div class="bomba-switch" id="switchBomba"></div>
+    </div>
+  </div>
+
+  <!-- RGB -->
+  <div class="card">
+    <div class="card-title">💡 Luz RGB</div>
+    <div class="toggle-row" style="margin-bottom: 10px;">
+      <div>
+        <div class="toggle-label" id="rgbLabel">Apagada</div>
+        <div class="toggle-sub">Tocá para cambiar</div>
+      </div>
+      <div class="switch" id="switchRGB" onclick="toggleRGB()"></div>
+    </div>
+    <div class="color-preview" id="colorPreview"></div>
+    <div class="color-row">
+      <input type="color" id="colorPicker" value="#0000ff">
+      <div class="color-hex" id="colorHex">#0000FF</div>
+    </div>
+    <div class="color-presets">
+      <div class="preset" style="background:#ff0000" onclick="setPreset('#ff0000')"></div>
+      <div class="preset" style="background:#00ff00" onclick="setPreset('#00ff00')"></div>
+      <div class="preset" style="background:#0000ff" onclick="setPreset('#0000ff')"></div>
+      <div class="preset" style="background:#ffff00" onclick="setPreset('#ffff00')"></div>
+      <div class="preset" style="background:#ff00ff" onclick="setPreset('#ff00ff')"></div>
+      <div class="preset" style="background:#00ffff" onclick="setPreset('#00ffff')"></div>
+      <div class="preset" style="background:#ffffff" onclick="setPreset('#ffffff')"></div>
+      <div class="preset" style="background:#ff8800" onclick="setPreset('#ff8800')"></div>
+    </div>
+    <div class="card-title" style="margin-top:12px;">Brillo</div>
+    <div class="brightness-row">
+      <input type="range" id="brightnessSlider" min="0" max="100" value="100" class="brightness-slider">
+      <div class="brightness-value" id="brightnessValue">100%</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="card">
+    <div class="card-title">📊 Ionización</div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-value" id="hsIon">0</div>
+        <div class="stat-label">Horas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="mIon">0</div>
+        <div class="stat-label">Minutos</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="statusMessage"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.6.1/firebase.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBdSiQ3xyesATisbgMRbls-UYHzlJWULsA",
+  authDomain: "electrion-e54b2.firebaseapp.com",
+  databaseURL: "https://electrion-e54b2.firebaseio.com",
+  projectId: "electrion-e54b2",
+  storageBucket: "electrion-e54b2.appspot.com",
+  messagingSenderId: "112035346936",
+  appId: "1:112035346936:web:46840e40eb5436f3e8be0d",
+  measurementId: "G-KQGCZ616JK"
+};
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+
+const pathInput = document.getElementById("commandsPath");
+const statusDot = document.getElementById("statusDot");
+const statusMessage = document.getElementById("statusMessage");
+const bombaCard = document.getElementById("bombaCard");
+const switchBomba = document.getElementById("switchBomba");
+const bombaLabel = document.getElementById("bombaLabel");
+const switchRGB = document.getElementById("switchRGB");
+const rgbLabel = document.getElementById("rgbLabel");
+const colorPicker = document.getElementById("colorPicker");
+const colorHex = document.getElementById("colorHex");
+const colorPreview = document.getElementById("colorPreview");
+const brightnessSlider = document.getElementById("brightnessSlider");
+const brightnessValue = document.getElementById("brightnessValue");
+
+let currentPath = "";
+let bombaState = false;
+let rgbState = false;
+
+function showStatus(msg) {
+  statusMessage.textContent = msg;
+  statusMessage.classList.add('show');
+  clearTimeout(statusMessage._t);
+  statusMessage._t = setTimeout(() => statusMessage.classList.remove('show'), 2500);
+}
+
+function updateBombaUI() {
+  bombaCard.classList.toggle('on', bombaState);
+  bombaCard.classList.toggle('off', !bombaState);
+  switchBomba.classList.toggle('on', bombaState);
+  bombaLabel.textContent = bombaState ? "ENCENDIDA" : "APAGADA";
+}
+
+function subscribeToPath(path) {
+  currentPath = path;
+  statusDot.classList.add('on');
+
+  database.ref(path + "/estado3").on('value', s => {
+    bombaState = (s.val() === "bt");
+    updateBombaUI();
+  });
+
+  database.ref(path + "/estadoRGB").on('value', s => {
+    rgbState = (s.val() === "rt");
+    switchRGB.classList.toggle('on', rgbState);
+    rgbLabel.textContent = rgbState ? "Encendida" : "Apagada";
+  });
+
+  database.ref(path + "/colorRGB").on('value', s => {
+    const v = s.val();
+    if (v && v.length === 6) {
+      const hex = "#" + v;
+      colorPicker.value = hex;
+      colorHex.textContent = hex.toUpperCase();
+      colorPreview.style.backgroundColor = hex;
+    }
+  });
+
+  database.ref(path + "/brightness").on('value', s => {
+    const v = s.val();
+    if (v !== null && v !== undefined) {
+      brightnessSlider.value = v;
+      brightnessValue.textContent = v + "%";
+    }
+  });
+
+  database.ref(path + "/hsionizadas").on('value', s => {
+    document.getElementById("hsIon").textContent = s.val() || 0;
+  });
+  database.ref(path + "/mioniza").on('value', s => {
+    document.getElementById("mIon").textContent = s.val() || 0;
+  });
+}
+
+function toggleBomba() {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  database.ref(currentPath + "/hora1").set(bombaState ? "57" : "56")
+    .then(() => showStatus(bombaState ? "Apagando bomba..." : "Encendiendo bomba..."));
+}
+
+function toggleRGB() {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  database.ref(currentPath + "/hora1").set(rgbState ? "59" : "58")
+    .then(() => showStatus(rgbState ? "Apagando RGB..." : "Encendiendo RGB..."));
+}
+
+function sendColor() {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  const hex = colorPicker.value.substring(1).toUpperCase();
+  colorHex.textContent = "#" + hex;
+  colorPreview.style.backgroundColor = colorPicker.value;
+  database.ref(currentPath + "/colorRGB_cmd").set(hex)
+    .then(() => showStatus("Color #" + hex + " enviado"));
+}
+
+function setPreset(hex) {
+  colorPicker.value = hex;
+  sendColor();
+}
+
+colorPicker.addEventListener('input', () => {
+  colorPreview.style.backgroundColor = colorPicker.value;
+  colorHex.textContent = colorPicker.value.toUpperCase();
+});
+colorPicker.addEventListener('change', sendColor);
+
+brightnessSlider.addEventListener('input', () => {
+  brightnessValue.textContent = brightnessSlider.value + "%";
+});
+brightnessSlider.addEventListener('change', () => {
+  if (!currentPath) { showStatus("Ingresá una ruta"); return; }
+  const val = parseInt(brightnessSlider.value);
+  database.ref(currentPath + "/brightness_cmd").set(val)
+    .then(() => showStatus("Brillo: " + val + "%"));
+});
+
+pathInput.addEventListener('change', () => {
+  const p = pathInput.value.trim();
+  if (!p) return;
+  localStorage.setItem("ruta", p);
+  if (currentPath) {
+    database.ref(currentPath + "/estado3").off();
+    database.ref(currentPath + "/estadoRGB").off();
+    database.ref(currentPath + "/colorRGB").off();
+    database.ref(currentPath + "/brightness").off();
+    database.ref(currentPath + "/hsionizadas").off();
+    database.ref(currentPath + "/mioniza").off();
+  }
+  subscribeToPath(p);
+  showStatus("Conectado a " + p);
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("ruta");
+  if (saved) {
+    pathInput.value = saved;
+    subscribeToPath(saved);
+  }
+});
+</script>
+</body>
+</html>
